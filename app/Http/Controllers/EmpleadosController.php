@@ -55,14 +55,14 @@ class EmpleadosController extends Controller
             $data['en_planilla'] = (bool)$data['en_planilla'];
         }
 
-        $empleado = Empleados::create($data);
-        return response()->json($empleado, 201);
+        $empleados = Empleados::create($data);
+        return response()->json($empleados, 201);
     }
 
     public function update(Request $request, $id)
     {
-        $empleado = Empleados::find($id);
-        if (!$empleado) {
+        $empleados = Empleados::find($id);
+        if (!$empleados) {
             return response()->json(['message' => 'Empleado no encontrado'], 404);
         }
 
@@ -77,18 +77,18 @@ class EmpleadosController extends Controller
             return response()->json(['message' => 'empresa_id no puede ser null'], 422);
         }
 
-        $empleado->update($data);
-        return response()->json($empleado, 200);
+        $empleados->update($data);
+        return response()->json($empleados, 200);
     }
 
     public function destroy($id)
     {
-        $empleado = Empleados::find($id);
-        if (!$empleado) {
+        $empleados = Empleados::find($id);
+        if (!$empleados) {
             return response()->json(['message' => 'Empleado no encontrado'], 404);
         }
 
-        $empleado->delete();
+        $empleados->delete();
         return response()->json(['message' => 'Empleado eliminado'], 200);
     }
 }

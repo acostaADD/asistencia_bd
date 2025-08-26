@@ -9,7 +9,7 @@ use Carbon\Carbon;
 
 class MarcacionController extends Controller
 {
-    // Buscar marcaciones con filtros
+    
     public function search(Request $request)
     {
         $query = Marcacion::query();
@@ -33,7 +33,7 @@ class MarcacionController extends Controller
         return response()->json($results);
     }
 
-    // Registrar entrada o salida
+    
     public function store(Request $request)
     {
         $request->validate([
@@ -110,7 +110,7 @@ class MarcacionController extends Controller
         return response()->json(['message' => 'Marcación eliminada'], 200);
     }
 
-    // Consultar empleado por DNI vía GET
+    
     public function getByDni($dni)
     {
         $dni = trim($dni);
@@ -149,8 +149,7 @@ class MarcacionController extends Controller
         ], 200);
     }
 
-    // Empleados de una empresa con su última marcación (entrada y salida)
-    public function empleadosPorEmpresaConMarcacion($empresa_id)
+        public function empleadosPorEmpresaConMarcacion($empresa_id)
     {
         $empleados = Empleados::where('empresa_id', $empresa_id)
             ->with(['marcacion' => function ($query) {

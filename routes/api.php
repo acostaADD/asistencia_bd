@@ -24,7 +24,9 @@ Route::delete('/empresas/{id}', [EmpresasController::class, 'destroy']);
 Route::post('/empresas/login', [EmpresasController::class, 'login']);
 
 // Empleados
-Route::get('/empleados', [EmpleadosController::class, 'index']); // listar y filtrar con query params
+Route::get('/empleados', [EmpleadosController::class, 'index']); 
+// listar y filtrar con query params
+Route::get('/empleados', [EmpleadosController::class, 'search']);
 Route::post('/empleados', [EmpleadosController::class, 'store']);
 Route::put('/empleados/{id}', [EmpleadosController::class, 'update']);
 Route::delete('/empleados/{id}', [EmpleadosController::class, 'destroy']);

@@ -22,13 +22,13 @@ class Empleados extends Model
         'empresa_id',
     ];
 
-    // Relación con empresa
+    
     public function empresa()
     {
         return $this->belongsTo(Empresas::class, 'empresa_id');
     }
 
-    // Relación con marcaciones
+    
     public function marcacion()
     {
         return $this->hasMany(Marcacion::class, 'empleado_id', 'id');
